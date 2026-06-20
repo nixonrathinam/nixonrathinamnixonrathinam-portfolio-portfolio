@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Download, ArrowRight } from "lucide-react";
 import { ParticleBackground } from "@/components/ParticleBackground";
+import nixonPhoto from "@assets/1773859598507_1781977635285.jpg";
 
 const STATS = [
   { value: "1.5+", label: "Years Experience" },
@@ -117,8 +118,8 @@ export function Hero() {
         >
           {/* Photo */}
           <div className="flex justify-center pt-8 pb-4">
-            <div className="w-28 h-28 rounded-full overflow-hidden border-4 border-violet-400/40 shadow-xl shadow-violet-500/30 bg-gradient-to-br from-violet-600 to-blue-500 flex items-center justify-center">
-              <span className="text-white text-4xl font-black font-mono">NR</span>
+            <div className="w-28 h-28 rounded-full overflow-hidden border-4 border-violet-400/40 shadow-xl shadow-violet-500/30">
+              <img src={nixonPhoto} alt="Nixon Rathinam" className="w-full h-full object-cover object-top" />
             </div>
           </div>
 
