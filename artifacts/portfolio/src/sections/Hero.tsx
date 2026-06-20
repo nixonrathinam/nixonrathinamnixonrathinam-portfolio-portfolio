@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { Download, ArrowRight } from "lucide-react";
 import { ParticleBackground } from "@/components/ParticleBackground";
-import nixonPhoto from "@assets/1773859598507_1781977635285.jpg";
+import nixonPhoto from "@assets/IMG_20260620_232125_1781977907342.jpg";
 
 const STATS = [
   { value: "1.5+", label: "Years Experience" },
