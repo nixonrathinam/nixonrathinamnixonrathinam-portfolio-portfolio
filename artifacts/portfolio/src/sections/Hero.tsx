@@ -1,164 +1,169 @@
 import { motion } from "framer-motion";
-import { Download, Mail } from "lucide-react";
-import { SiGithub, SiInstagram } from "react-icons/si";
-import { FaLinkedin } from "react-icons/fa";
-import { useTypingEffect } from "@/hooks/use-typing-effect";
-import { Button } from "@/components/ui/button";
+import { Download, ArrowRight } from "lucide-react";
 import { ParticleBackground } from "@/components/ParticleBackground";
-import { AnimatedSection } from "@/components/AnimatedSection";
 
-const TITLES = [
-  "AI & Data Science Student",
-  "Full Stack Developer",
-  "AI Enthusiast",
-  "UI/UX Designer",
+const STATS = [
+  { value: "1.5+", label: "Years Experience" },
+  { value: "3+",   label: "Projects Done" },
+  { value: "100%", label: "Commitment" },
 ];
 
 export function Hero() {
-  const { text: typedText, typing } = useTypingEffect(TITLES, 100, 50, 2000);
+  const scrollTo = (href: string) => {
+    document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
+  };
 
   return (
-    <section id="hero" className="relative min-h-screen flex items-center pt-20 overflow-hidden">
+    <section id="hero" className="relative min-h-screen flex flex-col justify-center pt-20 pb-10 overflow-hidden">
       <ParticleBackground />
-      
-      {/* Decorative Blobs */}
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-[128px] mix-blend-screen animate-pulse" />
-      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-secondary/20 rounded-full blur-[128px] mix-blend-screen animate-pulse delay-1000" />
 
-      <div className="container mx-auto px-4 md:px-6 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          
-          <AnimatedSection delay={0.2} className="flex flex-col gap-6">
-            <motion.p 
-              className="text-lg md:text-xl text-muted-foreground font-mono"
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.3 }}
-            >
-              Hello, I'm
-            </motion.p>
-            
-            <motion.h1 
-              className="text-5xl md:text-7xl font-extrabold tracking-tight"
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.4 }}
-            >
-              <span className="gradient-text">Nixon Rathinam</span>
-            </motion.h1>
+      {/* Background blobs */}
+      <div className="absolute top-1/3 left-1/4 w-80 h-80 bg-violet-600/15 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-blue-500/10 rounded-full blur-[140px] pointer-events-none" />
 
-            <motion.div 
-              className="text-2xl md:text-4xl font-bold h-12"
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.5 }}
-            >
-              {typedText}
-              <motion.span
-                animate={{ opacity: [1, 0] }}
-                transition={{ duration: 0.8, repeat: Infinity, repeatType: "reverse" }}
-                className="inline-block ml-[2px] w-[3px] h-[1em] bg-primary align-middle"
-              />
-            </motion.div>
+      <div className="container mx-auto px-5 relative z-10 max-w-2xl lg:max-w-3xl">
 
-            <motion.p 
-              className="text-lg text-muted-foreground max-w-xl"
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.6 }}
-            >
-              Passionate about building intelligent web applications and solving real-world problems through technology.
-            </motion.p>
+        {/* Role pills */}
+        <motion.div
+          className="flex flex-wrap gap-3 mb-8"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.2 }}
+        >
+          <span className="flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-sm font-medium text-foreground/80">
+            <span className="w-2 h-2 rounded-full bg-violet-500" />
+            AI Student
+          </span>
+          <span className="flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-sm font-medium text-foreground/80">
+            <span className="w-2 h-2 rounded-full bg-blue-500" />
+            Full Stack Developer
+          </span>
+        </motion.div>
 
-            <motion.div 
-              className="flex flex-wrap gap-4 pt-4"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.7 }}
-            >
-              <Button size="lg" className="rounded-full bg-gradient-to-r from-primary to-secondary hover:opacity-90 transition-opacity text-white border-0">
-                <Download className="mr-2 h-5 w-5" />
-                Download Resume
-              </Button>
-              <Button size="lg" variant="outline" className="rounded-full glass hover:bg-white/10">
-                Contact Me
-              </Button>
-            </motion.div>
+        {/* Main heading */}
+        <motion.h1
+          className="text-4xl sm:text-5xl md:text-6xl font-extrabold leading-tight tracking-tight mb-6"
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.3, duration: 0.6 }}
+        >
+          Turning Vision{" "}
+          <span className="bg-gradient-to-r from-violet-400 to-blue-400 bg-clip-text text-transparent">Into</span>
+          <br />
+          <span className="bg-gradient-to-r from-violet-400 to-blue-400 bg-clip-text text-transparent">Reality</span>{" "}
+          With Code And
+          <br />
+          Design.
+        </motion.h1>
 
-            <motion.div 
-              className="flex items-center gap-6 pt-6"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.8 }}
-            >
-              <SocialLink href="https://github.com/nixonrathinam" icon={<SiGithub className="h-6 w-6" />} label="GitHub" />
-              <SocialLink href="https://linkedin.com/in/nixonrathinam" icon={<FaLinkedin className="h-6 w-6" />} label="LinkedIn" />
-              <SocialLink href="https://instagram.com/nixonrathinam" icon={<SiInstagram className="h-6 w-6" />} label="Instagram" />
-              <SocialLink href="mailto:nixonrathinam@gmail.com" icon={<Mail className="h-6 w-6" />} label="Email" />
-            </motion.div>
-          </AnimatedSection>
+        {/* Subtitle */}
+        <motion.p
+          className="text-base sm:text-lg text-muted-foreground max-w-xl mb-8 leading-relaxed text-center sm:text-left"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.45 }}
+        >
+          I am a passionate AI & Data Science student who enjoys building modern web applications and solving real world problems.
+        </motion.p>
 
-          <AnimatedSection delay={0.4} className="relative hidden lg:flex justify-center items-center">
-            <div className="relative w-80 h-80 md:w-[450px] md:h-[450px] flex items-center justify-center">
-              {/* Outer rings */}
-              <motion.div 
-                className="absolute inset-0 rounded-full border border-primary/20"
-                animate={{ rotate: 360, scale: [1, 1.05, 1] }}
-                transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-              />
-              <motion.div 
-                className="absolute inset-4 rounded-full border border-secondary/20 border-dashed"
-                animate={{ rotate: -360, scale: [1, 1.02, 1] }}
-                transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
-              />
-              <motion.div 
-                className="absolute inset-8 rounded-full border border-primary/10"
-                animate={{ rotate: 180, scale: [1, 1.08, 1] }}
-                transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
-              />
-              
-              {/* Profile Image Container */}
-              <div className="relative w-56 h-56 md:w-80 md:h-80 rounded-full overflow-hidden glass flex items-center justify-center border border-white/20 shadow-[0_0_40px_rgba(59,130,246,0.3)]">
-                <div className="absolute inset-0 bg-gradient-to-tr from-primary/20 to-secondary/20" />
-                <span className="text-8xl font-black gradient-text tracking-tighter drop-shadow-lg relative z-10 font-mono">NR</span>
-              </div>
+        {/* CTA Buttons */}
+        <motion.div
+          className="flex flex-wrap gap-4 mb-10"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.55 }}
+        >
+          <a
+            href="#"
+            className="flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-violet-600 to-blue-500 text-white font-semibold text-sm shadow-lg shadow-violet-500/30 hover:opacity-90 transition-opacity"
+            data-testid="button-download-resume"
+          >
+            <Download className="w-4 h-4" />
+            Download Resume
+          </a>
+          <a
+            href="#contact"
+            onClick={(e) => { e.preventDefault(); scrollTo("#contact"); }}
+            className="flex items-center gap-2 px-6 py-3 rounded-xl bg-transparent border border-white/20 text-foreground font-semibold text-sm hover:bg-white/5 transition-colors"
+            data-testid="button-contact"
+          >
+            Contact Me
+            <ArrowRight className="w-4 h-4" />
+          </a>
+        </motion.div>
 
-              {/* Floating Badges */}
-              <FloatingBadge label="AI" className="top-10 right-10" delay={0} />
-              <FloatingBadge label="React" className="bottom-20 right-0" delay={1.5} />
-              <FloatingBadge label="Python" className="bottom-10 left-10" delay={0.8} />
-              <FloatingBadge label="TS" className="top-20 left-0" delay={2.2} />
+        {/* Stats row */}
+        <motion.div
+          className="flex gap-8 sm:gap-12 mb-14"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.65 }}
+        >
+          {STATS.map((stat, i) => (
+            <div key={i} className="flex flex-col">
+              <span className="text-2xl sm:text-3xl font-black text-foreground tracking-tight">{stat.value}</span>
+              <span className="text-xs sm:text-sm text-muted-foreground mt-0.5">{stat.label}</span>
             </div>
-          </AnimatedSection>
+          ))}
+        </motion.div>
 
-        </div>
+        {/* Profile card */}
+        <motion.div
+          className="rounded-3xl overflow-hidden"
+          style={{ background: "linear-gradient(145deg, #2d1b69 0%, #1a103d 60%, #0f0a2a 100%)" }}
+          initial={{ opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.8, duration: 0.7, ease: "easeOut" }}
+        >
+          {/* Photo */}
+          <div className="flex justify-center pt-8 pb-4">
+            <div className="w-28 h-28 rounded-full overflow-hidden border-4 border-violet-400/40 shadow-xl shadow-violet-500/30 bg-gradient-to-br from-violet-600 to-blue-500 flex items-center justify-center">
+              <span className="text-white text-4xl font-black font-mono">NR</span>
+            </div>
+          </div>
+
+          {/* Code snippet */}
+          <div className="mx-5 mb-5 rounded-2xl bg-[#111827]/80 border border-white/5 p-5">
+            <pre className="text-sm leading-7 font-mono">
+              <span className="text-blue-400">const</span>
+              <span className="text-white"> developer </span>
+              <span className="text-blue-400">=</span>
+              <span className="text-white"> {"{"}</span>
+              {"\n"}
+              <span className="text-white">  </span>
+              <span className="text-violet-400">name</span>
+              <span className="text-white">: </span>
+              <span className="text-green-400">"Nixon Rathinam"</span>
+              <span className="text-white">,</span>
+              {"\n"}
+              <span className="text-white">  </span>
+              <span className="text-violet-400">role</span>
+              <span className="text-white">: </span>
+              <span className="text-green-400">"AI & Full Stack Dev"</span>
+              <span className="text-white">,</span>
+              {"\n"}
+              <span className="text-white">  </span>
+              <span className="text-violet-400">passion</span>
+              <span className="text-white">: </span>
+              <span className="text-green-400">"Building"</span>
+              {"\n"}
+              <span className="text-white">{"}"}</span>
+            </pre>
+          </div>
+
+          {/* Available badge */}
+          <div className="flex justify-center pb-6">
+            <span className="flex items-center gap-2 text-sm text-foreground/80 font-medium">
+              <span className="relative flex h-2.5 w-2.5">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
+                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-500" />
+              </span>
+              Available for work
+            </span>
+          </div>
+        </motion.div>
+
       </div>
     </section>
-  );
-}
-
-function SocialLink({ href, icon, label }: { href: string; icon: React.ReactNode; label: string }) {
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="text-muted-foreground hover:text-primary transition-colors duration-300 hover:scale-110 transform"
-      aria-label={label}
-    >
-      {icon}
-    </a>
-  );
-}
-
-function FloatingBadge({ label, className, delay }: { label: string; className: string; delay: number }) {
-  return (
-    <motion.div
-      className={`absolute ${className} px-4 py-2 rounded-full glass font-mono text-sm font-medium border border-white/10 shadow-lg`}
-      animate={{ y: [-10, 10, -10] }}
-      transition={{ duration: 4, repeat: Infinity, delay, ease: "easeInOut" }}
-    >
-      {label}
-    </motion.div>
   );
 }

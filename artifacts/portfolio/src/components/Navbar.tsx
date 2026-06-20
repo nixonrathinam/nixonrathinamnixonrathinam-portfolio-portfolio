@@ -22,49 +22,36 @@ export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { theme, setTheme } = useTheme();
-  
+
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 100,
     damping: 30,
-    restDelta: 0.001
+    restDelta: 0.001,
   });
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
-
-      const sections = NAV_LINKS.map(link => link.href.substring(1));
+      const sections = NAV_LINKS.map((l) => l.href.substring(1));
       let current = "";
-
       for (const section of sections) {
-        const element = document.getElementById(section);
-        if (element) {
-          const rect = element.getBoundingClientRect();
-          if (rect.top <= 100 && rect.bottom >= 100) {
-            current = section;
-            break;
-          }
+        const el = document.getElementById(section);
+        if (el) {
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= 100 && rect.bottom >= 100) { current = section; break; }
         }
       }
-
-      if (current) {
-        setActiveSection(current);
-      } else if (window.scrollY < 100) {
-        setActiveSection("hero");
-      }
+      if (current) setActiveSection(current);
+      else if (window.scrollY < 100) setActiveSection("hero");
     };
-
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   const scrollTo = (href: string) => {
     setIsMobileMenuOpen(false);
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
+    document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
@@ -75,20 +62,24 @@ export function Navbar() {
       />
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          isScrolled ? "glass py-3" : "py-5 bg-transparent"
+          isScrolled ? "bg-[#0a0a0f]/90 backdrop-blur-xl border-b border-white/5 py-3" : "py-4 bg-transparent"
         }`}
       >
         <div className="container mx-auto px-4 md:px-6 flex items-center justify-between">
+          {/* Logo badge */}
           <a
             href="#hero"
             onClick={(e) => { e.preventDefault(); scrollTo("#hero"); }}
-            className="text-2xl font-bold font-mono gradient-text tracking-tighter"
+            className="flex items-center gap-3"
           >
-            NR.
+            <span className="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-600 to-blue-500 flex items-center justify-center text-white font-black text-sm font-mono shadow-lg shadow-violet-500/30">
+              NR
+            </span>
+            <span className="text-foreground font-semibold text-lg tracking-wide">Portfolio</span>
           </a>
 
           {/* Desktop Nav */}
-          <nav className="hidden lg:flex items-center gap-1 xl:gap-2">
+          <nav className="hidden lg:flex items-center gap-1">
             {NAV_LINKS.map((link) => (
               <a
                 key={link.name}
@@ -116,34 +107,32 @@ export function Navbar() {
             <Button
               variant="ghost"
               size="icon"
-              className="rounded-full"
+              className="rounded-full w-10 h-10 border border-white/10"
               onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
               aria-label="Toggle theme"
             >
-              <Sun className="h-[1.2rem] w-[1.2rem] rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
-              <Moon className="absolute h-[1.2rem] w-[1.2rem] rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
+              <Sun className="h-4 w-4 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
+              <Moon className="absolute h-4 w-4 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
             </Button>
-
             <Button
               variant="ghost"
               size="icon"
-              className="lg:hidden rounded-full"
+              className="lg:hidden rounded-full w-10 h-10 border border-white/10"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             >
-              {isMobileMenuOpen ? <X /> : <Menu />}
+              {isMobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </Button>
           </div>
         </div>
       </header>
 
-      {/* Mobile Nav */}
       <AnimatePresence>
         {isMobileMenuOpen && (
           <motion.div
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            className="fixed inset-0 z-40 bg-background/95 backdrop-blur-xl lg:hidden pt-24 px-6 pb-6 overflow-y-auto"
+            className="fixed inset-0 z-40 bg-background/98 backdrop-blur-xl lg:hidden pt-24 px-6 pb-6 overflow-y-auto"
           >
             <nav className="flex flex-col gap-4">
               {NAV_LINKS.map((link) => (
@@ -151,10 +140,8 @@ export function Navbar() {
                   key={link.name}
                   href={link.href}
                   onClick={(e) => { e.preventDefault(); scrollTo(link.href); }}
-                  className={`text-2xl font-medium py-2 border-b border-white/5 ${
-                    activeSection === link.href.substring(1)
-                      ? "text-primary gradient-text"
-                      : "text-muted-foreground"
+                  className={`text-2xl font-medium py-3 border-b border-white/5 ${
+                    activeSection === link.href.substring(1) ? "text-primary" : "text-muted-foreground"
                   }`}
                 >
                   {link.name}
