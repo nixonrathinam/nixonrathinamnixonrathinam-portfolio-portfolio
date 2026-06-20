@@ -20,7 +20,7 @@ import { Footer } from "@/sections/Footer";
 
 function App() {
   return (
-    <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} forcedTheme="dark">
+    <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
       <TooltipProvider>
         <PageLoader />
         <CustomCursor />
