@@ -15,7 +15,6 @@ import { Projects } from "@/sections/Projects";
 import { Experience } from "@/sections/Experience";
 import { Certifications } from "@/sections/Certifications";
 import { Achievements } from "@/sections/Achievements";
-import { Testimonials } from "@/sections/Testimonials";
 import { Contact } from "@/sections/Contact";
 import { Footer } from "@/sections/Footer";
 
@@ -37,7 +36,6 @@ function App() {
           <Experience />
           <Certifications />
           <Achievements />
-          <Testimonials />
           <Contact />
         </main>
         

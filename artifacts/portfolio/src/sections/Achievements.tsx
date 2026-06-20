@@ -1,6 +1,6 @@
 import { AnimatedSection } from "@/components/AnimatedSection";
-import { Trophy, Star, Target, Zap } from "lucide-react";
-import { motion, useInView } from "framer-motion";
+import { Trophy, Star, Target } from "lucide-react";
+import { useInView } from "framer-motion";
 import { useRef, useEffect, useState } from "react";
 
 const STATS = [
@@ -10,13 +10,6 @@ const STATS = [
   { value: 8.5, suffix: "", label: "CGPA", icon: Star },
 ];
 
-const NOTABLE_ACHIEVEMENTS = [
-  "Winner — College Tech Fest Hackathon 2024",
-  "Smart India Hackathon 2024 Participant (Finals)",
-  "Published AI Virtual Try-On Project with 100+ views",
-  "Completed 4 Professional Industry Certifications",
-  "Top 5% in College Coding Competitions"
-];
 
 function TerminalIcon(props: any) {
   return (
@@ -102,28 +95,6 @@ export function Achievements() {
           })}
         </div>
 
-        <div className="max-w-3xl mx-auto glass p-8 rounded-2xl border border-border/50 relative overflow-hidden">
-          <div className="absolute top-0 right-0 p-8 opacity-5">
-            <Trophy className="w-64 h-64" />
-          </div>
-          
-          <h3 className="text-2xl font-bold mb-8 flex items-center gap-3 relative z-10">
-            <Zap className="text-secondary w-6 h-6" /> Notable Highlights
-          </h3>
-          
-          <ul className="space-y-4 relative z-10">
-            {NOTABLE_ACHIEVEMENTS.map((achievement, index) => (
-              <AnimatedSection key={index} delay={0.2 + index * 0.1}>
-                <li className="flex items-start gap-4 p-4 rounded-xl hover:bg-white/5 transition-colors group">
-                  <span className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center shrink-0 group-hover:scale-110 group-hover:bg-primary/20 transition-all">
-                    <Star className="w-4 h-4 text-primary" />
-                  </span>
-                  <span className="text-lg font-medium pt-1 text-foreground/90">{achievement}</span>
-                </li>
-              </AnimatedSection>
-            ))}
-          </ul>
-        </div>
       </div>
     </section>
   );
