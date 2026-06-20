@@ -62,14 +62,17 @@ export function Experience() {
           <Tabs defaultValue="internships" className="w-full">
             <AnimatedSection delay={0.1}>
               <TabsList className="grid w-full grid-cols-3 h-auto p-1 bg-black/20 border border-white/5 rounded-xl mb-8">
-                <TabsTrigger value="internships" className="py-3 rounded-lg data-[state=active]:bg-primary/20 data-[state=active]:text-primary">
-                  <Briefcase className="w-4 h-4 mr-2" /> Internships
+                <TabsTrigger value="internships" className="py-3 rounded-lg data-[state=active]:bg-primary/20 data-[state=active]:text-primary flex items-center justify-center gap-1 sm:gap-2">
+                  <Briefcase className="w-4 h-4 shrink-0" />
+                  <span className="hidden sm:inline text-sm">Internships</span>
                 </TabsTrigger>
-                <TabsTrigger value="workshops" className="py-3 rounded-lg data-[state=active]:bg-primary/20 data-[state=active]:text-primary">
-                  <Terminal className="w-4 h-4 mr-2" /> Workshops
+                <TabsTrigger value="workshops" className="py-3 rounded-lg data-[state=active]:bg-primary/20 data-[state=active]:text-primary flex items-center justify-center gap-1 sm:gap-2">
+                  <Terminal className="w-4 h-4 shrink-0" />
+                  <span className="hidden sm:inline text-sm">Workshops</span>
                 </TabsTrigger>
-                <TabsTrigger value="hackathons" className="py-3 rounded-lg data-[state=active]:bg-primary/20 data-[state=active]:text-primary">
-                  <Trophy className="w-4 h-4 mr-2" /> Hackathons
+                <TabsTrigger value="hackathons" className="py-3 rounded-lg data-[state=active]:bg-primary/20 data-[state=active]:text-primary flex items-center justify-center gap-1 sm:gap-2">
+                  <Trophy className="w-4 h-4 shrink-0" />
+                  <span className="hidden sm:inline text-sm">Hackathons</span>
                 </TabsTrigger>
               </TabsList>
             </AnimatedSection>

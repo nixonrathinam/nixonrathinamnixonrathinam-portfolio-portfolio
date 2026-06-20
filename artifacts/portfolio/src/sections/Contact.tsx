@@ -77,7 +77,7 @@ export function Contact() {
           </div>
         </AnimatedSection>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-5xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-5xl mx-auto">
           {/* Contact Info */}
           <AnimatedSection delay={0.2} className="space-y-8">
             <div className="glass p-8 rounded-3xl border-border/50">

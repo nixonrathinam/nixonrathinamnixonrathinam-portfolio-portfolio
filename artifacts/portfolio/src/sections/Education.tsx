@@ -30,9 +30,9 @@ export function Education() {
             <div className="relative flex items-center justify-between md:justify-normal w-full mb-8 group">
               <div className="md:w-1/2 flex justify-start md:pr-12 md:justify-end order-1">
                 <div className="glass p-6 rounded-2xl border-border/50 w-full ml-16 md:ml-0 hover:border-primary/50 transition-colors">
-                  <div className="flex justify-between items-start mb-2">
+                  <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2 mb-2">
                     <h3 className="text-xl font-bold text-foreground">B.Tech Artificial Intelligence & Data Science</h3>
-                    <span className="inline-block px-3 py-1 bg-primary/10 text-primary text-xs font-medium rounded-full ml-4 whitespace-nowrap">
+                    <span className="inline-block px-3 py-1 bg-primary/10 text-primary text-xs font-medium rounded-full w-fit shrink-0">
                       2023 – 2027
                     </span>
                   </div>

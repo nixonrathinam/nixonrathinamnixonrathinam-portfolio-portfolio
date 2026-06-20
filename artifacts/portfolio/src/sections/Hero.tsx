@@ -95,7 +95,7 @@ export function Hero() {
 
         {/* Stats row */}
         <motion.div
-          className="flex gap-8 sm:gap-12 mb-14"
+          className="flex flex-wrap gap-8 sm:gap-12 mb-14"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.65 }}
