@@ -1,12 +1,11 @@
 import { AnimatedSection } from "@/components/AnimatedSection";
-import { Trophy, Star, Target } from "lucide-react";
+import { Star, Target } from "lucide-react";
 import { useInView } from "framer-motion";
 import { useRef, useEffect, useState } from "react";
 
 const STATS = [
   { value: 10, suffix: "+", label: "Coding Problems Solved", icon: TerminalIcon },
   { value: 6, suffix: "+", label: "Projects Built", icon: Target },
-  { value: 3, suffix: "+", label: "Hackathons", icon: Trophy },
   { value: 8.5, suffix: "", label: "CGPA", icon: Star },
 ];
 
